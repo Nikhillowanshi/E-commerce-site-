@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About - BrandName</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+      :root {
+        --primary: #1a1a1ac8;
+        --secondary: #5c5c5c;
+        --background: #fafafa;
+        --text: #111111;
+        --border: #e5e5e5;
+      }
+
+      body {
+        margin: 0;
+        padding: 20px;
+        font-family: "Montserrat", sans-serif;
+        background: var(--background);
+        color: var(--text);
+      }
+
+      .about-box {
+        background: white;
+        padding: 20px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      h1 {
+        margin-top: 0;
+        font-size: 24px;
+        color: var(--primary);
+      }
+
+      p {
+        line-height: 1.6;
+        color: var(--secondary);
+      }
+
+      a.home-btn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 20px;
+        background: var(--primary);
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <div class="about-box">
+      <h1>About BrandName</h1>
+
+      <p>
+        BrandName is a simple and stylish clothing store built to provide
+        comfortable, daily-wear outfits. Humara focus clean design,
+        soft fabrics aur modern style par hota hai.
+      </p>
+
+      <p>
+        Saare products everyday lifestyle ke hisaab se banaye jaate hain—
+        lightweight, breathable aur easy-to-style. Hum try karte hain ki
+        aapko premium quality affordable range me mile.
+      </p>
+
+
+      <div class="feedback-slider">
+        <div id="track" class="track"></div>
+      </div>
+
+      <a href="index.html" class="home-btn">Home</a>
+    </div>
+    <script src="feedback.js"></script>
+  </body>
+
+</html>

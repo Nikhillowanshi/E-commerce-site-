@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account - BlueNest Clothing</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Montserrat", sans-serif;
+      background: url('bg.jpg') no-repeat center/cover;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      backdrop-filter: blur(3px);
+    }
+
+    .container {
+      position: relative;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 3em 2.5em;
+      border-radius: 25px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(18px) saturate(180%);
+      box-shadow: 0 10px 50px rgba(0,0,0,0.3);
+      text-align: center;
+      width: 350px;
+      transform: none;
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .tabs button {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      background: transparent;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 10px;
+      color: #000000;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+    .tabs button.active {
+      background: rgba(255,255,255,0.2);
+      border-left: 1px solid rgba(255,255,255,0.3);
+      border-top: 1px solid rgba(255,255,255,0.3);
+      backdrop-filter: blur(8px);
+      box-shadow: 4px 4px 20px rgba(0,0,0,0.2);
+    }
+
+    .form {
+      display: none;
+      flex-direction: column;
+      animation: fade 0.3s ease;
+    }
+    .form.active {
+      display: flex;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    input, select {
+      background: rgba(255,255,255,0.15);
+      width: 100%;
+      padding: 1em;
+      margin: 12px 0;
+      border: none;
+      border-radius: 50px;
+      backdrop-filter: blur(8px);
+      color: #0f0e0e;
+      box-shadow: 0 4px 25px rgba(0,0,0,0.2);
+      font-weight: 500;
+      transition: 0.3s;
+    }
+     select {
+      width: 107%;
+
+    }
+
+    .btn {
+      margin-top: 15px;
+      width: 100%;
+      padding: 1em;
+      border: none;
+      border-radius: 50px;
+      background: rgba(255,255,255,0.25);
+      color: #000000;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 6px 30px rgba(0,0,0,0.25);
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: rgba(255,255,255,0.4);
+      box-shadow: 0 8px 40px rgba(0,0,0,0.35);
+    }
+    .btn:active {
+      background: rgba(255,255,255,0.55);
+    }
+    .btn:hover {
+      background: rgba(255,255,255,0.4);
+    }
+    .btn:active {
+      background: rgba(255,255,255,0.6);
+    }
+    .btn:hover {
+      background: rgba(255,255,255,0.3);
+    }
+    .btn:active {
+      background: rgba(255,255,255,0.45);
+    }
+    .btn:active {
+      background: rgba(255,255,255,0.5);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="tabs">
+      <button id="loginTab" class="active">Login</button>
+      <button id="registerTab">Register</button>
+    </div>
+
+    <div id="loginForm" class="form active">
+      <input id="log-username" placeholder="Username">
+      <input id="log-password" type="password" placeholder="Password">
+      <button onclick="loginUser()" class="btn">Login</button>
+    </div>
+
+    <div id="registerForm" class="form">
+      <input id="reg-username" placeholder="Username">
+      <input id="reg-password" type="password" placeholder="Password">
+
+      <select id="reg-gender">
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+      </select>
+
+      <button onclick="registerUser()" class="btn">Register</button>
+    </div>
+
+  </div>
+
+  <script>
+    const loginTab = document.getElementById("loginTab");
+    const registerTab = document.getElementById("registerTab");
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+
+    loginTab.addEventListener("click", () => {
+      loginTab.classList.add("active");
+      registerTab.classList.remove("active");
+      loginForm.classList.add("active");
+      registerForm.classList.remove("active");
+    });
+
+    registerTab.addEventListener("click", () => {
+      registerTab.classList.add("active");
+      loginTab.classList.remove("active");
+      registerForm.classList.add("active");
+      loginForm.classList.remove("active");
+    });
+  </script>
+<script src="login.js"></script>
+<script src="register.js"></script>
+</body>
+</html>
