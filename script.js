@@ -993,35 +993,41 @@ function showproduct(productarray) {
     }
 
     // -------- REUSABLE CARD BUILDER (FAST + CLEAN) --------
-    function createCard(item) {
-        const card = document.createElement("div");
-        card.className = "card";
+ function createCard(item, category) {
+    const card = document.createElement("div");
+    card.className = "card";
 
-        card.innerHTML = `
-            <img class="product-img" src="${item.img}">
-            <h1 class="title">${item.title}</h1>
-            <h2 class="brand-name">${item.brand}</h2>
-            <p class="price">${item.price}</p>
-            <p class="description">this is ${item.title}</p>
-        `;
+    card.innerHTML = `
+        <img class="product-img" src="${item.img}">
+        <h1 class="title">${item.title}</h1>
+        <h2 class="brand-name">${item.brand}</h2>
+        <p class="price">${item.price}</p>
+        <p class="description">this is ${item.title}</p>
+    `;
 
-        return card;
-    }
-
-    // ------------- TRENDING CARDS (FRAGMENT) -------------
-    const trendingFrag = document.createDocumentFragment();
-    trending.slice(0, 10).forEach(item => {
-        trendingFrag.appendChild(createCard(item));
+    card.addEventListener("click", () => {
+        window.location.href = `product.html?id=${item.id}&cat=${category}`;
     });
-    trend.appendChild(trendingFrag);
 
-    // ------------- MOST SELLING CARDS (FRAGMENT) -------------
-    const msFrag = document.createDocumentFragment();
-    ms.slice(0, 10).forEach(item => {
-        msFrag.appendChild(createCard(item));
-    });
-    most_selling.appendChild(msFrag);
+    return card;
 }
+
+// ------------- TRENDING CARDS (FRAGMENT) -------------
+const trendingFrag = document.createDocumentFragment();
+trending.slice(0, 10).forEach(item => {
+    trendingFrag.appendChild(createCard(item, productarray)); // PASS CATEGORY
+});
+trend.appendChild(trendingFrag);
+
+// ------------- MOST SELLING CARDS (FRAGMENT) -------------
+const msFrag = document.createDocumentFragment();
+ms.slice(0, 10).forEach(item => {
+    msFrag.appendChild(createCard(item, productarray)); // PASS CATEGORY
+});
+most_selling.appendChild(msFrag);
+
+}
+
 
 
 function setBoyTheme() {
@@ -1055,12 +1061,12 @@ function detectUserGender() {
 
     if (!user) {
         console.log("User not logged in.");
-        return; 
+        return;
     }
 
     if (!user.gender) {
         console.log("Gender missing. Loading default products...");
-        showproduct("he"); 
+        showproduct("he");
         return;
     }
 
@@ -1070,15 +1076,15 @@ function detectUserGender() {
         console.log("Male user detected");
         setBoyTheme();
         showproduct("he");
-    } 
+    }
     else if (gender === "female") {
         console.log("Female user detected");
         setGirlTheme();
         showproduct("she");
-    } 
+    }
     else {
         console.log("Unknown gender. Showing all products.");
-        showproduct("he");  
+        showproduct("he");
     }
 }
 
